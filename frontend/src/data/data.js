@@ -1,6 +1,6 @@
 export const branchSemMap = {
   "CSE": [1, 2, 3, 4],
-  "ECE": [1, 2, 3],
+  "ECE": [1, 2, 3, 4],
   "IT": [1, 2, 3, 4],
   "Mathematics and Computing (M&C)": [1, 2, 3, 4],
   "Robotics and Artificial Intelligence": [1, 2],
@@ -17,7 +17,8 @@ export const semIdMap = {
 // Branch-specific overrides for semesters where subjects differ by branch
 // Key format: "BranchName_SemNumber"
 export const branchSemIdMap = {
-  "ECE_3": "1ZyYkEk_fd-srKrYUddO-01vhz-4CTQ8W",
+  "ECE_3": "13XNlX0YAwTKc_LC-jregRn56-VMS3O6g",
+  "ECE_4": "1ZyYkEk_fd-srKrYUddO-01vhz-4CTQ8W",
 };
 
 // Helper: resolves the correct Drive folder ID for a given branch + semester
@@ -30,8 +31,8 @@ export function getSemFolderId(branch, sem) {
   return semIdMap[String(sem)] || null;
 }
 
-// Drive folder checked for the Academic Calendar PDF (root of ECE Sem 3)
-export const ACADEMIC_CALENDAR_FOLDER_ID = branchSemIdMap["ECE_3"];
+// Drive folder checked for the Academic Calendar PDF (root of your ECE Sem 4 Drive folder)
+export const ACADEMIC_CALENDAR_FOLDER_ID = branchSemIdMap["ECE_4"];
 
 // Fallback link used automatically if the PDF is missing or deleted from the folder
 export const FALLBACK_ACADEMIC_CALENDAR_URL =
