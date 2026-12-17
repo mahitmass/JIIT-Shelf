@@ -3,6 +3,9 @@ import mongoose from "mongoose";
 const SubjectClickSchema = new mongoose.Schema({
   subjectId: { type: String, required: true },
   subjectName: { type: String, required: true },
+  rawName: { type: String },
+  branch: { type: String },
+  sem: { type: String },
   date: { type: String, required: true },
   count: { type: Number, default: 1 },
 });

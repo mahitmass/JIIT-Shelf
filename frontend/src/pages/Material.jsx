@@ -11,8 +11,16 @@ import toast from "react-hot-toast";
 
 const Material = () => {
   const navigate = useNavigate();
-  const sub = JSON.parse(localStorage.getItem("selectedSubject"));
-  const { code, title, icon } = parseSubjectName(sub.name);
+  const sub = (() => {
+    try {
+      return JSON.parse(localStorage.getItem("selectedSubject"));
+    } catch {
+      return null;
+    }
+  })();
+  const parsed = parseSubjectName(sub?.name || "");
+  const title = parsed.title || sub?.name || "Subject Material";
+  const code = parsed.title ? parsed.code : "";
   const { folderId } = useParams();
 
   const [subfolders, setSubfolders] = useState([]);

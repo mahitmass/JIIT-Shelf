@@ -4,28 +4,42 @@ import SubjectClick from "../models/SubjectClick.js";
 const router = express.Router();
 
 router.post("/subject-click", async (req, res) => {
-  const { subjectId, title } = req.body;
+  const { subjectId, title, rawName, branch, sem } = req.body;
 
   if (!subjectId)
     return res.status(400).json({ error: "subjectId is required" });
 
   const date = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
 
+  const metadata = {};
+  if (title) metadata.subjectName = title;
+  if (rawName) metadata.rawName = rawName;
+  if (branch) metadata.branch = branch;
+  if (sem) metadata.sem = String(sem);
+
   try {
     const existing = await SubjectClick.findOne({ subjectId, date });
 
     if (existing) {
       existing.count += 1;
+      Object.assign(existing, metadata);
       await existing.save();
     } else {
       try {
-        await SubjectClick.create({ subjectId, subjectName: title, date, count: 1 });
+        await SubjectClick.create({
+          subjectId,
+          subjectName: title,
+          ...metadata,
+          date,
+          count: 1,
+        });
       } catch (error) {
         console.error(error);
-        await SubjectClick.updateOne(
-          { subjectId, date },
-          { $inc: { count: 1 } }
-        );
+        const updateDoc = { $inc: { count: 1 } };
+        if (Object.keys(metadata).length > 0) {
+          updateDoc.$set = metadata;
+        }
+        await SubjectClick.updateOne({ subjectId, date }, updateDoc);
       }
     }
 

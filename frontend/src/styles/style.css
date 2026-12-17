@@ -1422,11 +1422,14 @@ header {
   color: var(--foreground);
   font-weight: 500;
   border: 1px solid var(--border);
+  cursor: pointer;
+  width: 100%;
   transition: all 0.2s ease-in-out 0s;
 }
 
 .trend-item:hover {
   transform: scale(1.01);
+  border-color: var(--accent);
 }
 
 .trend-placeholder {

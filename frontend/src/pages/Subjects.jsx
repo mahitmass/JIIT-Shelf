@@ -73,8 +73,14 @@ const Subjects = () => {
   const handleCardClick = (subject) => {
     localStorage.setItem("selectedSubject", JSON.stringify(subject));
     localStorage.setItem("sem", sem);
-    const { code, title, icon } = parseSubjectName(subject.name);
-    api.post("/stats/subject-click", { subjectId: subject.id, title });
+    const { title } = parseSubjectName(subject.name);
+    api.post("/stats/subject-click", {
+      subjectId: subject.id,
+      title,
+      rawName: subject.name,
+      branch,
+      sem,
+    });
     navigate(`/material/${subject.id}`);
   };
 
