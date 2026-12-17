@@ -30,6 +30,13 @@ export function getSemFolderId(branch, sem) {
   return semIdMap[String(sem)] || null;
 }
 
+// Drive folder checked for the Academic Calendar PDF (root of ECE Sem 3)
+export const ACADEMIC_CALENDAR_FOLDER_ID = branchSemIdMap["ECE_3"];
+
+// Fallback link used automatically if the PDF is missing or deleted from the folder
+export const FALLBACK_ACADEMIC_CALENDAR_URL =
+  "https://drive.google.com/file/d/1KUMLMqzIXm_IXX9PiZX5uPDNzWZ3Ct8A/view?usp=drive_link";
+
 export const iconMap = {
     "Lectures": "Notebook",
     "Tutorials": "PencilLine",

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import BranchSemForm from "../components/BranchSemForm";
 import TrendingSubjects from "../components/TrendingSubjects";
 import ExamCountdown from "../components/ExamCountdown";
@@ -5,6 +6,11 @@ import HolidayBanner from "../components/HolidayBanner";
 import Footer from "../components/Footer";
 import { Download } from "lucide-react";
 import calendarData from "../data/calendar.json";
+import api from "../lib/axios.js";
+import {
+  ACADEMIC_CALENDAR_FOLDER_ID,
+  FALLBACK_ACADEMIC_CALENDAR_URL,
+} from "../data/data.js";
 
 function getNextExam() {
   const now = new Date();
@@ -23,8 +29,56 @@ function getNextExam() {
   };
 }
 
+function findAcademicCalendarFile(items) {
+  if (!Array.isArray(items)) return null;
+  const files = items.filter((item) => item?.type === "file" && item?.id);
+  const namedMatch = files.find((file) =>
+    /calendar|calender|academic/i.test(file.name || "")
+  );
+  if (namedMatch) return namedMatch;
+
+  return (
+    files.find(
+      (file) =>
+        file.mimeType === "application/pdf" ||
+        file.name?.toLowerCase().endsWith(".pdf")
+    ) || null
+  );
+}
+
 const HomePage = () => {
   const nextExam = getNextExam();
+  const [acUrl, setAcUrl] = useState(FALLBACK_ACADEMIC_CALENDAR_URL);
+
+  useEffect(() => {
+    if (!ACADEMIC_CALENDAR_FOLDER_ID) return;
+
+    let cancelled = false;
+    const fetchAcademicCalendar = async () => {
+      try {
+        const res = await api.get(`/drive/${ACADEMIC_CALENDAR_FOLDER_ID}`);
+        if (cancelled) return;
+
+        const calendarFile = findAcademicCalendarFile(res.data);
+        if (calendarFile) {
+          setAcUrl(
+            `https://drive.google.com/file/d/${calendarFile.id}/view?usp=drive_link`
+          );
+        } else {
+          setAcUrl(FALLBACK_ACADEMIC_CALENDAR_URL);
+        }
+      } catch {
+        if (!cancelled) {
+          setAcUrl(FALLBACK_ACADEMIC_CALENDAR_URL);
+        }
+      }
+    };
+
+    fetchAcademicCalendar();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <>
@@ -51,7 +105,7 @@ const HomePage = () => {
         <div id="hero-3">
           <ExamCountdown targetDate={nextExam.date} title={nextExam.title} />
           <a
-            href="https://drive.google.com/file/d/1KUMLMqzIXm_IXX9PiZX5uPDNzWZ3Ct8A/view?usp=drive_link"
+            href={acUrl}
             target="_blank"
             title="Download"
             id="ac"

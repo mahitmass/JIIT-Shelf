@@ -46,10 +46,14 @@ const Subjects = () => {
       try {
         const res = await api.get(`/drive/${folderId}`);
 
-        const fetchedSubjects = Array.isArray(res.data) ? res.data.map((file) => ({
-          id: file.id,
-          name: file.name,
-        })) : [];
+        const fetchedSubjects = Array.isArray(res.data)
+          ? res.data
+              .filter((item) => item.type !== "file")
+              .map((file) => ({
+                id: file.id,
+                name: file.name,
+              }))
+          : [];
 
         setSubjects(fetchedSubjects);
 

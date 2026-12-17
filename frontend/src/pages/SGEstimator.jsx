@@ -38,7 +38,10 @@ const SGEstimator = () => {
 
     try {
       const res = await api.get(`/drive/${folderId}`);
-      let parsed = res.data.map((item) => parseSubjectName(item.name));
+      const folders = Array.isArray(res.data)
+        ? res.data.filter((item) => item.type !== "file")
+        : [];
+      let parsed = folders.map((item) => parseSubjectName(item.name));
 
       // not considering Lab subjects
       parsed = parsed.filter((sub) => !sub.title.toLowerCase().includes("lab"));
