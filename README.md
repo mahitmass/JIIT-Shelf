@@ -19,7 +19,7 @@ Interactive chatrooms for juniors, seniors, and peers built using **Socket.io**.
 Quickly estimate your SGPA — just choose your branch/semester and enter your marks.
 
 ### ⏱ Live Exam Countdown  
-Track upcoming **T1**, **T2**, and **T3** exams with dynamic, real-time countdown timers.
+Track upcoming **Mid Term** and **End Term** exams with dynamic, real-time countdown timers.
 
 ### 📱 Installable PWA  
 Works offline, can be installed on any device, and behaves just like a native mobile/desktop app.

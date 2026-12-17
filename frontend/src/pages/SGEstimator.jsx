@@ -77,89 +77,46 @@ const SGEstimator = () => {
   const handleCalculate = () => {
     let totalGradePoints = 0;
     let totalCredits = 0;
-    let missingT1 = false;
+    let missingMid = false;
     let invalidMarks = false;
 
-    if (localStorage.getItem("selectedSemester") === "1") {
-      subjects.forEach((sub) => {
-        const block = document.getElementById(`sub-${sub.code}`);
-        if (!block) return;
+    subjects.forEach((sub) => {
+      const block = document.getElementById(`sub-${sub.code}`);
+      if (!block) return;
 
-        const mid = block.querySelector("input[name='mid']");
-        const end = block.querySelector("input[name='end']");
+      const mid = block.querySelector("input[name='mid']");
+      const end = block.querySelector("input[name='end']");
 
-        const vMid = mid.value ? parseFloat(mid.value) : NaN;
-        const vEnd = end.value ? parseFloat(end.value) : NaN;
+      const vMid = mid.value ? parseFloat(mid.value) : NaN;
+      const vEnd = end.value ? parseFloat(end.value) : NaN;
 
-        if (vMid > 30 || vEnd > 40) {
-          invalidMarks = true;
-          return;
-        }
+      if (vMid > 30 || vEnd > 40) {
+        invalidMarks = true;
+        return;
+      }
 
-        if (isNaN(vMid)) {
-          missingT1 = true;
-          return;
-        }
+      if (isNaN(vMid)) {
+        missingMid = true;
+        return;
+      }
 
-        const assumedEnd = !isNaN(vEnd) ? vEnd : (vMid / 30) * 40;
-        if (isNaN(vEnd)) addPredictionUI(end, "Auto-estimated marks");
-        const subjectTotal = vMid + assumedEnd + 25;
+      const assumedEnd = !isNaN(vEnd) ? vEnd : (vMid / 30) * 40;
+      if (isNaN(vEnd)) addPredictionUI(end, "Auto-estimated marks");
+      const subjectTotal = vMid + assumedEnd + 25;
 
-        const gp = getGradePoint(subjectTotal);
+      const gp = getGradePoint(subjectTotal);
 
-        totalGradePoints += gp * sub.credits;
-        totalCredits += sub.credits;
-      });
-    } else {
-      subjects.forEach((sub) => {
-        console.log(sub.credits);
-        const block = document.getElementById(`sub-${sub.code}`);
-        if (!block) return;
-
-        const t1 = block.querySelector("input[name='t1']");
-        const t2 = block.querySelector("input[name='t2']");
-        const t3 = block.querySelector("input[name='t3']");
-
-        let subjectTotal = 0;
-
-        const v1 = t1.value ? parseFloat(t1.value) : NaN;
-        const v2 = t2.value ? parseFloat(t2.value) : NaN;
-        const v3 = t3.value ? parseFloat(t3.value) : NaN;
-
-        if (v1 > 20 || v2 > 20 || v3 > 35) {
-          invalidMarks = true;
-          return;
-        }
-
-        if (isNaN(v1)) {
-          missingT1 = true;
-          return;
-        }
-
-        const assumedT2 = !isNaN(v2) ? v2 : v1;
-        const assumedT3 = !isNaN(v3)
-          ? v3
-          : !isNaN(v2)
-          ? ((v1 + v2) / 40) * 35
-          : (v1 / 20) * 35;
-
-        if (isNaN(v2)) addPredictionUI(t2, "Auto-estimated marks");
-        if (isNaN(v3)) addPredictionUI(t3, "Auto-estimated marks");
-
-        subjectTotal = v1 + assumedT2 + assumedT3 + 20;
-        const gp = getGradePoint(subjectTotal);
-        totalGradePoints += gp * sub.credits;
-        totalCredits += sub.credits;
-      });
-    }
+      totalGradePoints += gp * sub.credits;
+      totalCredits += sub.credits;
+    });
 
     if (invalidMarks) {
       toast.error("Entered marks exceed allowed limits. Please check inputs.");
       return;
     }
-    if (missingT1) {
+    if (missingMid) {
       toast.error(
-        "Please fill marks of atleast T1 for all subjects before calculating."
+        "Please fill marks of at least Midterm for all subjects before calculating."
       );
       return;
     }
@@ -210,7 +167,7 @@ const SGEstimator = () => {
                 style={{ width: "fit-content", marginTop: 0 }}
               >
                 <CircleCheckBig className="icon-detail" />
-                Marks of at least T1 are required in all subjects for SGPA
+                Marks of at least Midterm are required in all subjects for SGPA
                 Estimation.
               </p>
 
@@ -226,70 +183,30 @@ const SGEstimator = () => {
                         {sub.title} <span>({sub.code})</span>
                       </h3>
 
-                      {localStorage.getItem("selectedSemester") === "1" ? (
-                        <>
-                          <div className="input-group">
-                            <label>
-                              Midterm Marks (out of 30){" "}
-                              <span className="to-accent">*</span>
-                            </label>
-                            <input
-                              type="number"
-                              name="mid"
-                              min="0"
-                              max="30"
-                              className="text-normal"
-                            />
-                          </div>
+                      <div className="input-group">
+                        <label>
+                          Midterm Marks (out of 30){" "}
+                          <span className="to-accent">*</span>
+                        </label>
+                        <input
+                          type="number"
+                          name="mid"
+                          min="0"
+                          max="30"
+                          className="text-normal"
+                        />
+                      </div>
 
-                          <div className="input-group">
-                            <label>Endterm Marks (out of 40)</label>
-                            <input
-                              type="number"
-                              name="end"
-                              min="0"
-                              max="40"
-                              className="text-normal"
-                            />
-                          </div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="input-group">
-                            <label>
-                              T1 Marks (out of 20){" "}
-                              <span className="to-accent">*</span>
-                            </label>
-                            <input
-                              type="number"
-                              name="t1"
-                              min="0"
-                              max="20"
-                              className="text-normal"
-                            />
-                          </div>
-                          <div className="input-group">
-                            <label>T2 Marks (out of 20)</label>
-                            <input
-                              type="number"
-                              name="t2"
-                              min="0"
-                              max="20"
-                              className="text-normal"
-                            />
-                          </div>
-                          <div className="input-group">
-                            <label>T3 Marks (out of 35)</label>
-                            <input
-                              type="number"
-                              name="t3"
-                              min="0"
-                              max="35"
-                              className="text-normal"
-                            />
-                          </div>
-                        </>
-                      )}
+                      <div className="input-group">
+                        <label>Endterm Marks (out of 40)</label>
+                        <input
+                          type="number"
+                          name="end"
+                          min="0"
+                          max="40"
+                          className="text-normal"
+                        />
+                      </div>
                     </div>
                   );
                 })}

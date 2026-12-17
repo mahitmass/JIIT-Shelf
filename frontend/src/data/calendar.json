@@ -1,11 +1,7 @@
 {
   "exams": [
     {
-      "title": "T1 begins in",
-      "date": "2026-08-31T09:00:00"
-    },
-    {
-      "title": "T2 / Mid Term begins in",
+      "title": "Mid Term begins in",
       "date": "2026-10-12T09:00:00"
     },
     {
@@ -17,12 +13,8 @@
       "date": "2027-01-04T09:00:00"
     },
     {
-      "title": "T1 (Even Sem) begins in",
-      "date": "2027-02-08T09:00:00"
-    },
-    {
-      "title": "T2 / Mid Term (Even Sem) begins in",
-      "date": "2027-03-29T09:00:00"
+      "title": "Mid Term (Even Sem) begins in",
+      "date": "2027-03-01T09:00:00"
     },
     {
       "title": "End Semester Exam (Even Sem) begins in",
@@ -81,14 +73,14 @@
       "endDate": "2027-03-06"
     },
     {
-      "name": "Mid-semester break (Holi)",
-      "startDate": "2027-03-19",
-      "endDate": "2027-03-25"
-    },
-    {
       "name": "Eid-Ul-Fitr",
       "startDate": "2027-03-09",
       "endDate": "2027-03-09"
+    },
+    {
+      "name": "Mid-semester break (Holi)",
+      "startDate": "2027-03-22",
+      "endDate": "2027-03-27"
     },
     {
       "name": "Ambedkar Jayanti",
