@@ -53,7 +53,7 @@ const Footer = () => {
               Original
             </a>
             <a
-              href="https://github.com/mahitmass"
+              href="https://github.com/mahitmass/JIIT-Shelf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
