@@ -471,9 +471,10 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 0.75rem;
   padding: 1.25rem 0;
   font-size: 0.85rem;
-  opacity: 0.75;
+  opacity: 0.9;
   border-top: 0.5px solid var(--border);
 }
 
@@ -516,6 +517,61 @@ header {
 
 .footer-github:hover {
   background-color: var(--accent);
+}
+
+.footer-github-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.footer-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--background-2);
+  color: var(--foreground);
+  border: 1px solid var(--border-3);
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-github-btn:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+
+.footer-github-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  min-width: 140px;
+  background: var(--background-2);
+  border: 1px solid var(--border-3);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.footer-github-menu a {
+  display: block;
+  color: var(--foreground);
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.35rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-github-menu a:hover {
+  background: var(--hover);
+  color: var(--accent);
 }
 
 /* Subjects */

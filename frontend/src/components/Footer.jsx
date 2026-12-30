@@ -1,6 +1,20 @@
-import { Github } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Github, ChevronDown } from "lucide-react";
 
 const Footer = () => {
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
     <footer id="footer">
       <p className="footer-text">
@@ -13,28 +27,41 @@ const Footer = () => {
         </svg>
         for{" "}JIITians
       </p>
-      <div className="footer-github-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <Github className="icon-dim" />
-        <select 
-          onChange={(e) => {
-            if (e.target.value) window.open(e.target.value, '_blank', 'noopener,noreferrer');
-            e.target.value = ''; // reset after selection
-          }}
-          style={{
-            background: 'var(--background)',
-            color: 'var(--text)',
-            border: '1px solid var(--border)',
-            borderRadius: '4px',
-            padding: '2px 4px',
-            fontSize: '0.85rem',
-            cursor: 'pointer'
-          }}
-          defaultValue=""
+      <div className="footer-github-wrapper" ref={dropdownRef}>
+        <button
+          type="button"
+          className="footer-github-btn"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
         >
-          <option value="" disabled>GitHub Repos</option>
-          <option value="https://github.com/SaatvikChauhan/JIIT-Shelf">Original</option>
-          <option value="https://github.com/mahitmass">ECE Sem 3</option>
-        </select>
+          <Github className="icon-dim" />
+          <span>GitHub Repos</span>
+          <ChevronDown
+            size={14}
+            className={`chevron-icon ${open ? "rotate" : ""}`}
+          />
+        </button>
+
+        {open && (
+          <div className="footer-github-menu">
+            <a
+              href="https://github.com/SaatvikChauhan/JIIT-Shelf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              Original
+            </a>
+            <a
+              href="https://github.com/mahitmass"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              ECE Sem 3
+            </a>
+          </div>
+        )}
       </div>
     </footer>
   );
