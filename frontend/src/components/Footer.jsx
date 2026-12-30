@@ -58,7 +58,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
             >
-              ECE Sem 3
+              ECE Sem 4
             </a>
           </div>
         )}
